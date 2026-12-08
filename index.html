@@ -49,6 +49,7 @@
     .skip { position: absolute; left: -999px; }
     .skip:focus { left: 1em; top: 1em; background: var(--panel); padding: .5em 1em; }
 
+    .pair > .panel { min-width: 0; }
     main { max-width: 900px; margin: 0 auto; display: grid; gap: 1.5em; }
     .panel {
       background: var(--panel);
@@ -129,6 +130,23 @@
 
     .edu { display: grid; gap: 1em; }
 
+
+    /* Recommendations */
+    .quotes { display: grid; gap: 1em; }
+    @media (min-width: 720px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+    .quotes figure { border: 1px solid var(--line); border-radius: 8px; padding: 1.2em; display: flex; flex-direction: column; justify-content: space-between; gap: 1em; }
+    .quotes blockquote { font-size: .92em; }
+    .quotes blockquote p::before { content: "\201C"; color: var(--accent); font-size: 2em; line-height: 0; vertical-align: -.4em; margin-right: .1em; }
+    .quotes figcaption { font-size: .8em; color: var(--muted); }
+    .quotes figcaption strong { color: var(--text); display: block; }
+    .note { color: var(--muted); font-size: .8em; margin-top: 1em; }
+
+    /* Certifications + education row */
+    .pair { display: grid; gap: 1.5em; }
+    @media (min-width: 720px) { .pair { grid-template-columns: 3fr 2fr; } }
+    .certs { display: grid; gap: .7em; }
+    .certs li { font-size: .9em; }
+
     footer { text-align: center; color: var(--muted); font-size: .8em; margin-top: 2em; }
   </style>
 </head>
@@ -202,6 +220,27 @@
       </ol>
     </section>
 
+
+    <section class="panel" id="recommendations" aria-labelledby="rec-h">
+      <h2 id="rec-h"><span aria-hidden="true">// </span>What colleagues say</h2>
+      <!-- GUESS: excerpts chosen by me; Barış and Mehmet wrote in Turkish, these are my translations -->
+      <div class="quotes">
+        <figure>
+          <blockquote><p>Hard-working, bright, and a skilled communicator. As a team member, Alp earns one of my highest recommendations.</p></blockquote>
+          <figcaption><strong>Baran Bayar</strong>Senior Business Analyst, DefineX · worked on the same team</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>He stood out for his helpfulness and leadership. When things get hard he steps in fast and does everything he can to solve his teammates' problems.</p></blockquote>
+          <figcaption><strong>Barış Ayten</strong>Senior Software Engineer · worked on the same team</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>Eager, enthusiastic and always open to growing. He works in great harmony with his teammates.</p></blockquote>
+          <figcaption><strong>Mehmet Akşahin</strong>Senior Software Team Lead · managed Alp directly</figcaption>
+        </figure>
+      </div>
+      <p class="note">Excerpts, two translated from Turkish. Full recommendations on <a href="https://www.linkedin.com/in/alpgulerce/details/recommendations/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+    </section>
+
     <section class="panel" id="community" aria-labelledby="com-h">
       <h2 id="com-h"><span aria-hidden="true">// </span>Community &amp; side projects</h2>
       <ul class="cards">
@@ -228,20 +267,36 @@
       </ul>
     </section>
 
-    <section class="panel" id="education" aria-labelledby="edu-h">
-      <h2 id="edu-h"><span aria-hidden="true">// </span>Education</h2>
-      <ul class="edu">
-        <li>
-          <h3>Süleyman Demirel University</h3>
-          <p class="when">BSc Computer Engineering · 2016 – 2020</p>
-        </li>
-        <li>
-          <h3>Lodz University of Technology</h3>
-          <!-- GUESS: exchange year (LinkedIn lists it as BTech 2017–2018) -->
-          <p class="when">Computer Engineering, exchange year · 2017 – 2018</p>
-        </li>
+    <div class="pair">
+    <section class="panel" id="certifications" aria-labelledby="cert-h">
+      <h2 id="cert-h"><span aria-hidden="true">// </span>Certifications</h2>
+      <ul class="certs">
+        <li>Soft Skills Masterclass: Communication, Leadership <span class="when">· Udemy · 2026</span></li>
+        <li>C# Performance Tricks <span class="when">· Udemy · 2025</span></li>
+        <li>C# and .NET Essential Training <span class="when">· LinkedIn · 2025</span></li>
+        <li>Career Essentials in GitHub <span class="when">· GitHub · 2025</span></li>
+        <li>Implementing Software Architecture of a Large-Scale System <span class="when">· Udemy · 2025</span></li>
+        <li>Practice It: Java <span class="when">· LinkedIn · 2024</span></li>
+        <li>Design Patterns <span class="when">· Udemy</span></li>
       </ul>
+      <p class="note">Credentials on <a href="https://www.linkedin.com/in/alpgulerce/details/certifications/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
     </section>
+
+    <section class="panel" id="education" aria-labelledby="edu-h">
+        <h2 id="edu-h"><span aria-hidden="true">// </span>Education</h2>
+        <ul class="edu">
+          <li>
+            <h3>Süleyman Demirel University</h3>
+            <p class="when">BSc Computer Engineering · 2016 – 2020</p>
+          </li>
+          <li>
+            <h3>Lodz University of Technology</h3>
+            <!-- GUESS: exchange year (LinkedIn lists it as BTech 2017–2018) -->
+            <p class="when">Computer Engineering, exchange year · 2017 – 2018</p>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer>
